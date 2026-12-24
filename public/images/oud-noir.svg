@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="35" x2="744" y2="968" gradientUnits="userSpaceOnUse"><stop stop-color="#786754"/><stop offset=".55" stop-color="#37302A"/><stop offset="1" stop-color="#211F1C"/></linearGradient>
+    <linearGradient id="bottle" x1="236" y1="303" x2="565" y2="809" gradientUnits="userSpaceOnUse"><stop stop-color="#C7B58E" stop-opacity=".62"/><stop offset=".14" stop-color="#A99369" stop-opacity=".35"/><stop offset=".48" stop-color="#38352F" stop-opacity=".83"/><stop offset="1" stop-color="#A98C5C" stop-opacity=".62"/></linearGradient>
+    <radialGradient id="light" cx="0" cy="0" r="1" gradientTransform="matrix(341 360 -354 335 427 378)" gradientUnits="userSpaceOnUse"><stop stop-color="#CEAD70" stop-opacity=".46"/><stop offset="1" stop-color="#CEAD70" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h800v1000H0z"/><path fill="url(#light)" d="M0 0h800v1000H0z"/>
+  <g fill="#B67252" fill-opacity=".28"><ellipse cx="123" cy="239" rx="174" ry="67" transform="rotate(-29 123 239)"/><ellipse cx="690" cy="684" rx="169" ry="75" transform="rotate(-35 690 684)"/></g>
+  <path d="M119 782c159-54 371-54 554 5v213H119V782Z" fill="#191816" fill-opacity=".45"/>
+  <ellipse cx="402" cy="844" rx="194" ry="28" fill="#0F0E0D" fill-opacity=".48"/>
+  <path d="M322 232h156v111H322z" fill="#24211D" stroke="#C9AD79" stroke-width="2"/>
+  <path d="M345 166h110v68H345z" fill="#26221D" stroke="#C9AD79" stroke-width="2"/>
+  <path d="M358 143h84v25h-84z" fill="#B79A67"/>
+  <path d="M242 335c0-17 14-31 31-31h254c17 0 31 14 31 31v409c0 36-29 65-65 65H307c-36 0-65-29-65-65V335Z" fill="url(#bottle)" stroke="#E0C89D" stroke-opacity=".76" stroke-width="3"/>
+  <path d="M276 350v382c0 27 15 47 31 52" stroke="#F8E8C9" stroke-opacity=".31" stroke-width="8"/>
+  <path d="M525 352v368c0 22-8 39-23 51" stroke="#F8E8C9" stroke-opacity=".16" stroke-width="5"/>
+  <path d="M304 455h192v221H304z" fill="#D1BD98"/><path d="M321 472h158v1H321zM321 657h158v1H321z" fill="#7B6748"/>
+  <text x="400" y="531" fill="#322B21" font-family="Georgia,serif" font-size="50" text-anchor="middle" letter-spacing="-5">SK</text>
+  <text x="400" y="570" fill="#423827" font-family="Arial,sans-serif" font-size="13" text-anchor="middle" letter-spacing="4">OUD NOIR</text>
+  <text x="400" y="600" fill="#67583E" font-family="Arial,sans-serif" font-size="9" text-anchor="middle" letter-spacing="3">EAU DE PARFUM</text>
+</svg>

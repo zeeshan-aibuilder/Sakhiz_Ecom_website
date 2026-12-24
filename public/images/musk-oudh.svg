@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="63" y1="22" x2="743" y2="967" gradientUnits="userSpaceOnUse"><stop stop-color="#637367"/><stop offset=".54" stop-color="#37443B"/><stop offset="1" stop-color="#202923"/></linearGradient>
+    <linearGradient id="glass" x1="304" y1="330" x2="502" y2="773" gradientUnits="userSpaceOnUse"><stop stop-color="#E1D2A9" stop-opacity=".58"/><stop offset=".19" stop-color="#899171" stop-opacity=".42"/><stop offset=".6" stop-color="#344038" stop-opacity=".84"/><stop offset="1" stop-color="#CCB67D" stop-opacity=".55"/></linearGradient>
+    <radialGradient id="light" cx="0" cy="0" r="1" gradientTransform="matrix(360 360 -342 342 397 401)" gradientUnits="userSpaceOnUse"><stop stop-color="#D0B879" stop-opacity=".35"/><stop offset="1" stop-color="#D0B879" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h800v1000H0z"/><path fill="url(#light)" d="M0 0h800v1000H0z"/>
+  <g fill="#C5C68B" fill-opacity=".25"><ellipse cx="113" cy="397" rx="176" ry="52" transform="rotate(-42 113 397)"/><ellipse cx="692" cy="239" rx="166" ry="56" transform="rotate(31 692 239)"/><ellipse cx="672" cy="737" rx="181" ry="63" transform="rotate(-29 672 737)"/></g>
+  <path d="M84 812c194-68 429-65 631 3v185H84V812Z" fill="#19221C" fill-opacity=".5"/>
+  <ellipse cx="400" cy="846" rx="170" ry="27" fill="#101612" fill-opacity=".5"/>
+  <path d="M342 202h116v78H342z" fill="#252C25" stroke="#D5C493" stroke-width="2"/>
+  <path d="M355 178h90v26h-90z" fill="#C1A66E"/>
+  <path d="M298 278c0-12 10-22 22-22h160c12 0 22 10 22 22v477c0 38-31 69-69 69h-66c-38 0-69-31-69-69V278Z" fill="url(#glass)" stroke="#E2D3AA" stroke-opacity=".76" stroke-width="3"/>
+  <path d="M324 294v430c0 29 13 49 27 57" stroke="#F7EAC8" stroke-opacity=".3" stroke-width="7"/>
+  <path d="M475 296v418c0 27-7 45-20 56" stroke="#F7EAC8" stroke-opacity=".18" stroke-width="5"/>
+  <path d="M329 439h142v227H329z" fill="#D6C89F"/><path d="M342 454h116v1H342zM342 650h116v1H342z" fill="#7A7255"/>
+  <text x="400" y="514" fill="#34372B" font-family="Georgia,serif" font-size="44" text-anchor="middle" letter-spacing="-5">SK</text>
+  <text x="400" y="553" fill="#444333" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" letter-spacing="3">MUSK OUDH</text>
+  <text x="400" y="583" fill="#666047" font-family="Arial,sans-serif" font-size="9" text-anchor="middle" letter-spacing="3">CONCENTRATED ATTAR</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="70" y1="46" x2="742" y2="972" gradientUnits="userSpaceOnUse"><stop stop-color="#D8BC8E"/><stop offset=".52" stop-color="#9B7651"/><stop offset="1" stop-color="#463A30"/></linearGradient>
+    <linearGradient id="bottle" x1="231" y1="301" x2="570" y2="810" gradientUnits="userSpaceOnUse"><stop stop-color="#F5D49A" stop-opacity=".84"/><stop offset=".24" stop-color="#B6763F" stop-opacity=".68"/><stop offset=".65" stop-color="#6A472A" stop-opacity=".79"/><stop offset="1" stop-color="#D7A666" stop-opacity=".68"/></linearGradient>
+    <radialGradient id="light" cx="0" cy="0" r="1" gradientTransform="matrix(374 360 -357 370 409 365)" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE2A7" stop-opacity=".54"/><stop offset="1" stop-color="#FFE2A7" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h800v1000H0z"/><path fill="url(#light)" d="M0 0h800v1000H0z"/>
+  <g stroke="#F2D49F" stroke-opacity=".27" stroke-width="3"><path d="M94 221c118 42 176 116 201 219M706 245c-95 63-148 141-158 236"/><path d="M176 298c67-5 112-35 142-87-75 8-123 36-142 87ZM625 343c-66 7-114-14-153-62 75-1 126 18 153 62Z"/></g>
+  <path d="M80 813c195-70 431-68 640 2v185H80V813Z" fill="#342820" fill-opacity=".42"/>
+  <ellipse cx="400" cy="847" rx="200" ry="28" fill="#292019" fill-opacity=".42"/>
+  <path d="M322 231h156v111H322z" fill="#332920" stroke="#E4C28D" stroke-width="2"/>
+  <path d="M346 165h108v68H346z" fill="#32291F" stroke="#E4C28D" stroke-width="2"/>
+  <path d="M358 142h84v25h-84z" fill="#D1A66B"/>
+  <path d="M242 334c0-17 14-31 31-31h254c17 0 31 14 31 31v410c0 36-29 65-65 65H307c-36 0-65-29-65-65V334Z" fill="url(#bottle)" stroke="#F1D19A" stroke-opacity=".83" stroke-width="3"/>
+  <path d="M276 350v382c0 27 15 47 31 52" stroke="#FFF0CF" stroke-opacity=".36" stroke-width="8"/>
+  <path d="M525 352v368c0 22-8 39-23 51" stroke="#FFF0CF" stroke-opacity=".2" stroke-width="5"/>
+  <path d="M304 455h192v221H304z" fill="#E4CFAC"/><path d="M321 472h158v1H321zM321 657h158v1H321z" fill="#80623C"/>
+  <text x="400" y="531" fill="#352A1E" font-family="Georgia,serif" font-size="50" text-anchor="middle" letter-spacing="-5">SK</text>
+  <text x="400" y="570" fill="#473725" font-family="Arial,sans-serif" font-size="13" text-anchor="middle" letter-spacing="4">SANTAL AMBER</text>
+  <text x="400" y="600" fill="#6D5637" font-family="Arial,sans-serif" font-size="9" text-anchor="middle" letter-spacing="3">EAU DE PARFUM</text>
+</svg>

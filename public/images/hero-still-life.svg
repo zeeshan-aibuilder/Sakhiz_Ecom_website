@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="backdrop" x1="140" y1="80" x2="1460" y2="880" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#54463A"/>
+      <stop offset=".48" stop-color="#302821"/>
+      <stop offset="1" stop-color="#191715"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="897" y1="292" x2="1248" y2="799" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D2B785" stop-opacity=".58"/>
+      <stop offset=".16" stop-color="#98815E" stop-opacity=".28"/>
+      <stop offset=".55" stop-color="#302A22" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#C9AA75" stop-opacity=".48"/>
+    </linearGradient>
+    <linearGradient id="label" x1="972" y1="493" x2="1172" y2="686" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D5C09A"/>
+      <stop offset="1" stop-color="#B59B6F"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(500 300 -300 500 1070 425)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C5A059" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#C5A059" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#backdrop)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#glow)" d="M0 0h1600v900H0z"/>
+  <path d="M0 695c210-119 331-54 515 11 158 57 294 46 462-10 201-67 406-42 623 91v113H0V695Z" fill="#171513" fill-opacity=".72"/>
+  <g stroke="#D3B783" stroke-opacity=".22" stroke-width="2">
+    <path d="M1320 173c-108 80-134 178-126 312"/>
+    <path d="M1318 222c-66-22-113-67-143-129 87 28 135 72 143 129ZM1287 296c-74-8-132-42-179-101 89 9 149 42 179 101ZM1271 377c-75 7-139-15-197-64 91-8 157 12 197 64Z"/>
+    <path d="M1437 172c-81 101-96 214-44 346"/>
+    <path d="M1417 232c-66-35-103-89-120-158 80 46 121 98 120 158ZM1394 320c-72-23-122-68-153-135 86 28 139 72 153 135Z"/>
+  </g>
+  <g fill="#B77450" fill-opacity=".18">
+    <ellipse cx="1453" cy="613" rx="150" ry="80" transform="rotate(-23 1453 613)"/>
+    <ellipse cx="127" cy="188" rx="180" ry="77" transform="rotate(32 127 188)"/>
+  </g>
+  <ellipse cx="1075" cy="808" rx="271" ry="34" fill="#0C0B0A" fill-opacity=".48"/>
+  <path d="M1009 212h160v111h-160z" fill="#201C18" stroke="#C9AF80" stroke-opacity=".82" stroke-width="2"/>
+  <path d="M1034 143h111v70h-111z" fill="#241F19" stroke="#C9AF80" stroke-opacity=".82" stroke-width="2"/>
+  <path d="M1046 123h87v22h-87z" fill="#C5A059"/>
+  <path d="M914 309c0-15 12-27 27-27h295c15 0 27 12 27 27v445c0 33-27 60-60 60H974c-33 0-60-27-60-60V309Z" fill="url(#glass)" stroke="#D7C39B" stroke-opacity=".74" stroke-width="3"/>
+  <path d="M945 322v405c0 25 15 43 32 43" stroke="#F0DFC0" stroke-opacity=".32" stroke-width="8"/>
+  <path d="M1227 327v397c0 20-7 32-19 42" stroke="#F0DFC0" stroke-opacity=".2" stroke-width="5"/>
+  <path d="M979 470h220v224H979z" fill="url(#label)" stroke="#E8D6B2" stroke-opacity=".82"/>
+  <path d="M1000 491h178v1H1000zM1000 674h178v1H1000z" fill="#776344"/>
+  <text x="1089" y="554" fill="#2C261F" font-family="Georgia,serif" font-size="54" text-anchor="middle" letter-spacing="-5">SK</text>
+  <text x="1089" y="596" fill="#363027" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" letter-spacing="5">OUD NOIR</text>
+  <text x="1089" y="628" fill="#62543E" font-family="Arial,sans-serif" font-size="9" text-anchor="middle" letter-spacing="3">EAU DE PARFUM</text>
+  <text x="1089" y="650" fill="#62543E" font-family="Arial,sans-serif" font-size="8" text-anchor="middle" letter-spacing="2">100 ML</text>
+</svg>

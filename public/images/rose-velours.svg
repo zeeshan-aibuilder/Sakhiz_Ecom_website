@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="92" y1="42" x2="735" y2="967" gradientUnits="userSpaceOnUse"><stop stop-color="#E9D7CC"/><stop offset=".55" stop-color="#B88978"/><stop offset="1" stop-color="#73594D"/></linearGradient>
+    <linearGradient id="bottle" x1="239" y1="300" x2="560" y2="810" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF1E4" stop-opacity=".76"/><stop offset=".24" stop-color="#D78378" stop-opacity=".56"/><stop offset=".76" stop-color="#AA665D" stop-opacity=".75"/><stop offset="1" stop-color="#F0CDB5" stop-opacity=".66"/></linearGradient>
+    <radialGradient id="light" cx="0" cy="0" r="1" gradientTransform="matrix(373 370 -355 358 379 399)" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF3E7" stop-opacity=".7"/><stop offset="1" stop-color="#FFF3E7" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h800v1000H0z"/><path fill="url(#light)" d="M0 0h800v1000H0z"/>
+  <g fill="#F0C1B5" fill-opacity=".42"><circle cx="117" cy="189" r="60"/><circle cx="677" cy="353" r="74"/><circle cx="157" cy="740" r="103"/></g>
+  <path d="M90 812c198-73 417-62 620 0v188H90V812Z" fill="#60483F" fill-opacity=".3"/>
+  <ellipse cx="401" cy="846" rx="197" ry="27" fill="#553D35" fill-opacity=".33"/>
+  <path d="M323 229h154v112H323z" fill="#DDD1C1" stroke="#FAE8D5" stroke-width="2"/>
+  <path d="M347 164h106v67H347z" fill="#D6C6B4" stroke="#F7E5D2" stroke-width="2"/>
+  <path d="M359 142h82v24h-82z" fill="#A6875E"/>
+  <path d="M243 334c0-17 14-31 31-31h252c17 0 31 14 31 31v410c0 36-29 65-65 65H308c-36 0-65-29-65-65V334Z" fill="url(#bottle)" stroke="#F7E5D2" stroke-opacity=".9" stroke-width="3"/>
+  <path d="M277 350v382c0 27 15 47 31 52" stroke="#FFF8EF" stroke-opacity=".56" stroke-width="8"/>
+  <path d="M524 352v368c0 22-8 39-23 51" stroke="#FFF8EF" stroke-opacity=".32" stroke-width="5"/>
+  <path d="M304 455h192v221H304z" fill="#EFE3D5"/><path d="M321 472h158v1H321zM321 657h158v1H321z" fill="#9A8060"/>
+  <text x="400" y="531" fill="#524239" font-family="Georgia,serif" font-size="50" text-anchor="middle" letter-spacing="-5">SK</text>
+  <text x="400" y="570" fill="#5B453A" font-family="Arial,sans-serif" font-size="13" text-anchor="middle" letter-spacing="4">ROSE VELOURS</text>
+  <text x="400" y="600" fill="#806756" font-family="Arial,sans-serif" font-size="9" text-anchor="middle" letter-spacing="3">EAU DE PARFUM</text>
+</svg>
