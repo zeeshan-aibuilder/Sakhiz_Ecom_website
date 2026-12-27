@@ -1489,3 +1489,131 @@
   text-transform: uppercase;
   font-size: 11.5px;
 }
+
+/* =========================================================
+   SAKHIZ PRO ADMIN AUTH & PASSWORD MODAL POLISH
+   ========================================================= */
+.admin-pass-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.admin-pass-field input {
+  width: 100%;
+  padding-right: 2.85rem;
+}
+
+.admin-pass-toggle {
+  position: absolute;
+  right: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: inherit;
+  opacity: 0.62;
+  cursor: pointer;
+  padding: 0.35rem;
+  border-radius: 8px;
+  transition: opacity 0.2s ease;
+}
+
+.admin-pass-toggle:hover {
+  opacity: 1;
+}
+
+.admin-lock-actions {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: -0.25rem;
+}
+
+.admin-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.82rem;
+  color: #9e6b3b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  opacity: 0.88;
+}
+
+.admin-link-btn:hover {
+  opacity: 1;
+}
+
+.admin-lock-success {
+  margin-top: 0.9rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #1f5e3b;
+  background: rgba(31, 94, 59, 0.09);
+  border: 1px solid rgba(31, 94, 59, 0.25);
+}
+
+.admin-account-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(158, 107, 59, 0.08);
+  border: 1px solid rgba(158, 107, 59, 0.2);
+  overflow: hidden;
+}
+
+.admin-account-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.admin-account-card strong {
+  font-size: 0.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(20, 14, 12, 0.55);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.admin-modal-card {
+  width: min(430px, 100%);
+  padding: 1.75rem;
+  border-radius: 24px;
+  background: var(--surface, #fbf7f2);
+  border: 1px solid rgba(158, 107, 59, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+}
+
+.admin-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.admin-modal-head h2 {
+  margin: 0.2rem 0 0;
+  font-size: 1.55rem;
+}
