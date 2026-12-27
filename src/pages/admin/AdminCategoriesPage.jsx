@@ -1,3 +1,4 @@
+import { uploadImageToCloudinary } from "../../lib/cloudinary.js";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
