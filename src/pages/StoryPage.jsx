@@ -5,7 +5,7 @@ export default function StoryPage() {
   return (
     <main className="story-page">
       <section className="story-page-hero">
-        <img src="/images/hero-still-life.svg" alt="A still life from the Sakhiz collection, in warm, sculptural light" />
+        <img loading="lazy" decoding="async" src="/images/hero-still-life.svg" alt="A still life from the Sakhiz collection, in warm, sculptural light" />
         <div className="story-page-hero-copy">
         <p className="eyebrow">A note from our studio</p>
         <h1>Keep the things<br /><em>that feel like you.</em></h1>
@@ -43,3 +43,4 @@ export default function StoryPage() {
     </main>
   );
 }
+

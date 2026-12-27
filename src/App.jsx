@@ -52,7 +52,7 @@ function makeMetaDescription(value) {
   if (text.length <= 160) return text;
   const shortened = text.slice(0, 159);
   const wordBoundary = shortened.lastIndexOf(" ");
-  return `${shortened.slice(0, wordBoundary > 120 ? wordBoundary : 159).trimEnd()}…`;
+  return `${shortened.slice(0, wordBoundary > 120 ? wordBoundary : 159).trimEnd()}\u2026`;
 }
 
 function updateMetaTag(selector, attribute, key, content) {
@@ -65,23 +65,83 @@ function updateMetaTag(selector, attribute, key, content) {
   tag.setAttribute("content", content);
 }
 
+function updateCanonicalTag(href) {
+  let link = document.head.querySelector('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement("link");
+    link.setAttribute("rel", "canonical");
+    document.head.append(link);
+  }
+  link.setAttribute("href", href);
+}
+
+function updateRouteJsonLd(graphItems) {
+  let script = document.head.querySelector('script#sakhiz-route-schema[type="application/ld+json"]');
+  if (!script) {
+    script = document.createElement("script");
+    script.id = "sakhiz-route-schema";
+    script.type = "application/ld+json";
+    document.head.append(script);
+  }
+  script.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": graphItems,
+  });
+}
+
+function resolveAbsoluteUrl(assetPath, origin) {
+  if (!assetPath || String(assetPath).startsWith("data:")) {
+    return `${origin}/images/sakhiz.jpeg`;
+  }
+  try {
+    return new URL(assetPath, origin).href;
+  } catch {
+    return `${origin}/images/sakhiz.jpeg`;
+  }
+}
+
 function RouteMetadata() {
   const { pathname, search } = useLocation();
   const { allCategories, allProducts } = useAppearance();
 
   useEffect(() => {
-    const segments = pathname.split("/").filter(Boolean);
+    const origin = window.location.origin;
+    const normalizedPath = pathname === "/about" ? "/story" : pathname;
+    const cleanPath = normalizedPath !== "/" ? normalizedPath.replace(/\/+$/, "") : "/";
+    const canonicalUrl = `${origin}${cleanPath}`;
+    const segments = cleanPath.split("/").filter(Boolean);
     const category = allCategories.find((item) => item.slug === segments[1]);
     const product = allProducts.find((item) => item.slug === segments[1]);
     const journalEntry = journalEntries.find((item) => item.slug === segments[1]);
+
     let title = "Perfumes, Attars & Accessories | Sakhiz";
     let description =
-      "Shop perfumes, attars, watches, wallets and accessories at Sakhiz. Discover curated fragrances, everyday essentials and gift ideas.";
+      "Shop luxury perfumes, concentrated attars, watches, wallets and curated accessories at Sakhiz. Crafted fragrances, everyday essentials and signature gift ideas.";
     let image = "/images/sakhiz.jpeg";
     let pageType = "website";
     let shouldIndex = true;
 
-    if (segments[0] === "admin") {
+    const breadcrumbs = [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
+    ];
+    const schemaGraph = [];
+
+    if (segments.length === 0) {
+      const featured = allProducts.slice(0, 8);
+      if (featured.length > 0) {
+        schemaGraph.push({
+          "@type": "ItemList",
+          name: "Featured Sakhiz Collection",
+          itemListElement: featured.map((item, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            url: `${origin}/products/${item.slug}`,
+            name: item.name,
+            image: resolveAbsoluteUrl(item.image, origin),
+          })),
+        });
+      }
+    } else if (segments[0] === "admin") {
       const adminTitles = {
         products: "Products | Sakhiz Console",
         categories: "Collections | Sakhiz Console",
@@ -94,6 +154,7 @@ function RouteMetadata() {
       description = "Private Sakhiz store administration.";
       shouldIndex = false;
     } else if (segments[0] === "shop") {
+      breadcrumbs.push({ "@type": "ListItem", position: 2, name: "Shop", item: `${origin}/shop` });
       if (segments[1] && category) {
         const categoryName = getCategorySeoName(category);
         title = `${categoryName} | Sakhiz`;
@@ -101,6 +162,34 @@ function RouteMetadata() {
           category.shopDescription || category.descriptor || category.name
         }`;
         image = category.coverImage || category.image || image;
+        breadcrumbs.push({
+          "@type": "ListItem",
+          position: 3,
+          name: categoryName,
+          item: canonicalUrl,
+        });
+        const catProducts = allProducts
+          .filter((item) => item.categoryId === category.id)
+          .slice(0, 12);
+        schemaGraph.push({
+          "@type": "CollectionPage",
+          name: categoryName,
+          description: makeMetaDescription(description),
+          url: canonicalUrl,
+        });
+        if (catProducts.length > 0) {
+          schemaGraph.push({
+            "@type": "ItemList",
+            name: categoryName,
+            itemListElement: catProducts.map((item, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              url: `${origin}/products/${item.slug}`,
+              name: item.name,
+              image: resolveAbsoluteUrl(item.image, origin),
+            })),
+          });
+        }
       } else if (segments[1]) {
         title = "Collection not found | Sakhiz";
         description = "This collection is unavailable. Browse all Sakhiz products instead.";
@@ -109,9 +198,29 @@ function RouteMetadata() {
         title = "Shop Perfumes, Attars & Accessories | Sakhiz";
         description =
           "Browse perfumes, attars, watches, wallets and accessories at Sakhiz. Find a new fragrance, an everyday essential or a thoughtful gift.";
+        schemaGraph.push({
+          "@type": "CollectionPage",
+          name: "Shop All Pieces",
+          description: makeMetaDescription(description),
+          url: canonicalUrl,
+        });
+        if (allProducts.length > 0) {
+          schemaGraph.push({
+            "@type": "ItemList",
+            name: "Sakhiz Catalog",
+            itemListElement: allProducts.slice(0, 12).map((item, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              url: `${origin}/products/${item.slug}`,
+              name: item.name,
+              image: resolveAbsoluteUrl(item.image, origin),
+            })),
+          });
+        }
       }
       if (new URLSearchParams(search).has("q")) shouldIndex = false;
     } else if (segments[0] === "products") {
+      breadcrumbs.push({ "@type": "ListItem", position: 2, name: "Shop", item: `${origin}/shop` });
       if (product) {
         const productCategory = allCategories.find((item) => item.id === product.categoryId);
         const categoryName = productCategory ? getCategorySeoName(productCategory) : "Products";
@@ -122,23 +231,101 @@ function RouteMetadata() {
           }`,
         );
         image = product.image || image;
+        const resolvedProductImg = resolveAbsoluteUrl(image, origin);
+
+        if (productCategory?.slug) {
+          breadcrumbs.push({
+            "@type": "ListItem",
+            position: 3,
+            name: categoryName,
+            item: `${origin}/shop/${productCategory.slug}`,
+          });
+          breadcrumbs.push({
+            "@type": "ListItem",
+            position: 4,
+            name: product.name,
+            item: canonicalUrl,
+          });
+        } else {
+          breadcrumbs.push({
+            "@type": "ListItem",
+            position: 3,
+            name: product.name,
+            item: canonicalUrl,
+          });
+        }
+
+        const numericPrice = Number(product.price);
+        schemaGraph.push({
+          "@type": "Product",
+          name: product.name,
+          description: makeMetaDescription(product.description || description),
+          image: [resolvedProductImg],
+          sku: String(product.id || product.slug),
+          category: categoryName,
+          brand: { "@type": "Brand", name: "Sakhiz" },
+          ...(Number.isFinite(numericPrice) && numericPrice > 0
+            ? {
+                offers: {
+                  "@type": "Offer",
+                  url: canonicalUrl,
+                  priceCurrency: "PKR",
+                  price: String(numericPrice),
+                  itemCondition: "https://schema.org/NewCondition",
+                  availability:
+                    product.inStock === false
+                      ? "https://schema.org/OutOfStock"
+                      : "https://schema.org/InStock",
+                  seller: { "@type": "Organization", name: "Sakhiz" },
+                },
+              }
+            : {}),
+        });
       } else {
         title = "Product not found | Sakhiz";
         description = "This product is unavailable. Browse the Sakhiz collection to find something else.";
         shouldIndex = false;
       }
-    } else if (segments[0] === "story" || segments[0] === "about") {
+    } else if (segments[0] === "story") {
       title = "About Sakhiz | Our Story";
       description =
         "Learn about Sakhiz and our approach to considered fragrances, accessories and everyday pieces.";
+      breadcrumbs.push({ "@type": "ListItem", position: 2, name: "Our Story", item: canonicalUrl });
+      schemaGraph.push({
+        "@type": "AboutPage",
+        name: "About Sakhiz",
+        description: makeMetaDescription(description),
+        url: canonicalUrl,
+      });
     } else if (segments[0] === "journal") {
+      breadcrumbs.push({ "@type": "ListItem", position: 2, name: "Journal", item: `${origin}/journal` });
       if (segments[1] && journalEntry) {
-        title = `${journalEntry.title.replace(/[.!?]+$/, "")} | Sakhiz Journal`;
+        const cleanHeading = journalEntry.title.replace(/[.!?]+$/, "");
+        title = `${cleanHeading} | Sakhiz Journal`;
         description = makeMetaDescription(
           `${journalEntry.intro} ${journalEntry.paragraphs[0] ?? ""}`,
         );
         image = journalEntry.image || image;
         pageType = "article";
+        breadcrumbs.push({
+          "@type": "ListItem",
+          position: 3,
+          name: cleanHeading,
+          item: canonicalUrl,
+        });
+        schemaGraph.push({
+          "@type": "BlogPosting",
+          headline: cleanHeading,
+          description: makeMetaDescription(description),
+          image: [resolveAbsoluteUrl(image, origin)],
+          mainEntityOfPage: canonicalUrl,
+          author: { "@type": "Organization", name: "Sakhiz" },
+          publisher: {
+            "@type": "Organization",
+            name: "Sakhiz",
+            logo: { "@type": "ImageObject", url: `${origin}/images/sakhiz.jpeg` },
+          },
+        });
       } else if (segments[1]) {
         title = "Journal story not found | Sakhiz";
         description = "This journal story is unavailable. Explore the Sakhiz journal.";
@@ -147,36 +334,93 @@ function RouteMetadata() {
         title = "Fragrance & Style Journal | Sakhiz";
         description =
           "Read Sakhiz notes on fragrance, materials, personal style and small everyday rituals.";
+        schemaGraph.push({
+          "@type": "Blog",
+          name: "Sakhiz Journal",
+          description: makeMetaDescription(description),
+          url: canonicalUrl,
+        });
       }
     } else if (segments[0] === "support") {
       title = "Contact & Customer Support | Sakhiz";
       description =
         "Get help with Sakhiz products, orders, delivery and gifting. Contact our team for customer support.";
-    } else if (segments.length > 0) {
+      breadcrumbs.push({ "@type": "ListItem", position: 2, name: "Support", item: canonicalUrl });
+      schemaGraph.push({
+        "@type": "ContactPage",
+        name: "Contact & Customer Support",
+        description: makeMetaDescription(description),
+        url: canonicalUrl,
+      });
+      schemaGraph.push({
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "Does Sakhiz deliver across Pakistan?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes, Sakhiz delivers perfumes, attars, and accessories nationwide across Pakistan with tracked courier service.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Are Sakhiz fragrances and attars long-lasting?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes, Sakhiz perfumes and concentrated attars are formulated for balanced projection and lasting wear throughout the day.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Can I order Sakhiz items for gifting?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes, Sakhiz offers curated gift sets and signature packaging suitable for special occasions.",
+            },
+          },
+        ],
+      });
+    } else {
       title = "Page not found | Sakhiz";
       description = "This page could not be found. Browse the Sakhiz collection instead.";
       shouldIndex = false;
     }
 
+    if (shouldIndex) {
+      schemaGraph.push({
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbs,
+      });
+    }
+
+    const cleanDesc = makeMetaDescription(description);
+    const resolvedOgImage = resolveAbsoluteUrl(image, origin);
+
     document.title = title;
-    updateMetaTag('meta[name="description"]', "name", "description", makeMetaDescription(description));
-    updateMetaTag('meta[name="robots"]', "name", "robots", shouldIndex ? "index,follow,max-image-preview:large" : "noindex,follow");
-    updateMetaTag('meta[property="og:title"]', "property", "og:title", title);
-    updateMetaTag('meta[property="og:description"]', "property", "og:description", makeMetaDescription(description));
-    updateMetaTag('meta[property="og:type"]', "property", "og:type", pageType);
+    updateCanonicalTag(canonicalUrl);
+    updateMetaTag('meta[name="description"]', "name", "description", cleanDesc);
     updateMetaTag(
-      'meta[property="og:image"]',
-      "property",
-      "og:image",
-      image.startsWith("data:") ? new URL("/images/sakhiz.jpeg", window.location.origin).href : new URL(image, window.location.origin).href,
+      'meta[name="robots"]',
+      "name",
+      "robots",
+      shouldIndex
+        ? "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+        : "noindex,follow",
     );
+    updateMetaTag('meta[property="og:title"]', "property", "og:title", title);
+    updateMetaTag('meta[property="og:description"]', "property", "og:description", cleanDesc);
+    updateMetaTag('meta[property="og:type"]', "property", "og:type", pageType);
+    updateMetaTag('meta[property="og:url"]', "property", "og:url", canonicalUrl);
+    updateMetaTag('meta[property="og:image"]', "property", "og:image", resolvedOgImage);
     updateMetaTag('meta[name="twitter:title"]', "name", "twitter:title", title);
-    updateMetaTag('meta[name="twitter:description"]', "name", "twitter:description", makeMetaDescription(description));
+    updateMetaTag('meta[name="twitter:description"]', "name", "twitter:description", cleanDesc);
+    updateMetaTag('meta[name="twitter:image"]', "name", "twitter:image", resolvedOgImage);
+    updateRouteJsonLd(shouldIndex ? schemaGraph : []);
   }, [pathname, search, allCategories, allProducts]);
 
   return null;
 }
-
 function ScrollToTop() {
   const { pathname } = useLocation();
 
@@ -422,3 +666,5 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
+

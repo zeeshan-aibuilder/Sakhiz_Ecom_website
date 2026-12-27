@@ -37,7 +37,7 @@ export default function CartDrawer() {
             <div className="cart-lines">
               {cart.map((item) => (
                 <div className="cart-line" key={item.lineId}>
-                  <img src={item.image} alt="" />
+                  <img loading="lazy" decoding="async" src={item.image} alt="" />
                   <div className="cart-line-info">
                     <h3>{item.name}</h3>
                     <span>{item.variant} {"\u00B7"} {formatPrice(item.price)}</span>
@@ -96,3 +96,4 @@ export default function CartDrawer() {
     </>
   );
 }
+

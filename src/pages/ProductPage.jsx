@@ -68,7 +68,7 @@ export default function ProductPage() {
           {!soldOut && pricing.discountPercent > 0 && (
             <span className="detail-discount">-{pricing.discountPercent}%</span>
           )}
-          <img src={product.image} alt={`${product.name} ${category?.shortName ?? "product"}`} />
+          <img loading="lazy" decoding="async" src={product.image} alt={`${product.name} ${category?.shortName ?? "product"}`} />
         </div>
         <div className="product-detail-copy">
           <p className="eyebrow">{category?.name ?? "Collection"}</p>
@@ -78,7 +78,7 @@ export default function ProductPage() {
           </h1>
           <p className="detail-subtitle">{product.subtitle}</p>
           <div className="detail-rating">
-            <span aria-hidden="true">★★★★★</span>
+            <span aria-hidden="true">â˜…â˜…â˜…â˜…â˜…</span>
             <strong>{product.rating}</strong>
             <span>{product.reviewCount} notes</span>
           </div>
@@ -193,3 +193,4 @@ export default function ProductPage() {
     </main>
   );
 }
+

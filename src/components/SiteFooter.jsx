@@ -11,7 +11,7 @@ export default function SiteFooter() {
       <div className="footer-main">
         <div className="footer-brand">
           <Link className="wordmark footer-wordmark" to="/" aria-label={`${storeName} home`}>
-            <img
+            <img loading="lazy" decoding="async"
               className="brand-logo-image"
               src={brandSettings.logoPath || "/images/sakhiz.jpeg"}
               alt=""
@@ -73,3 +73,4 @@ export default function SiteFooter() {
     </footer>
   );
 }
+

@@ -5,23 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Shop perfumes, attars, watches, wallets and accessories at Sakhiz. Discover curated fragrances, everyday essentials and gift ideas."
+      content="Shop luxury perfumes, concentrated attars, watches, wallets and curated accessories at Sakhiz. Crafted fragrances, everyday essentials and signature gift ideas."
     />
-    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta property="og:site_name" content="Sakhiz" />
+    <meta property="og:locale" content="en_PK" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Perfumes, Attars &amp; Accessories | Sakhiz" />
     <meta
       property="og:description"
-      content="Shop perfumes, attars, watches, wallets and accessories at Sakhiz."
+      content="Shop luxury perfumes, concentrated attars, watches, wallets and curated accessories at Sakhiz."
     />
     <meta property="og:image" content="/images/sakhiz.jpeg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Perfumes, Attars &amp; Accessories | Sakhiz" />
     <meta
       name="twitter:description"
-      content="Shop perfumes, attars, watches, wallets and accessories at Sakhiz."
+      content="Shop luxury perfumes, concentrated attars, watches, wallets and curated accessories at Sakhiz."
     />
+    <meta name="twitter:image" content="/images/sakhiz.jpeg" />
     <meta name="theme-color" content="#f6f3ed" />
     <link rel="icon" type="image/jpeg" href="/images/sakhiz.jpeg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,6 +32,37 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
       rel="stylesheet"
     />
+    <script id="sakhiz-base-schema" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": ["Organization", "OnlineStore"],
+            "@id": "#sakhiz-store",
+            "name": "Sakhiz",
+            "description": "Curated perfumes, concentrated attars, watches, wallets and everyday accessories.",
+            "logo": "/images/sakhiz.jpeg",
+            "image": "/images/sakhiz.jpeg",
+            "priceRange": "$$",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Pakistan"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "#sakhiz-website",
+            "name": "Sakhiz",
+            "publisher": { "@id": "#sakhiz-store" },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "/shop?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
+      }
+    </script>
     <title>Perfumes, Attars &amp; Accessories | Sakhiz</title>
   </head>
   <body>

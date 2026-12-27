@@ -22,11 +22,11 @@ export default function JournalArticlePage() {
         <Link to="/journal">Journal</Link><span>/</span><span aria-current="page">{entry.category}</span>
       </nav>
       <header className="article-heading">
-        <p className="eyebrow">{entry.category} · {entry.readTime}</p>
+        <p className="eyebrow">{entry.category} Â· {entry.readTime}</p>
         <h1>{entry.title}</h1>
         <p>{entry.intro}</p>
       </header>
-      <img className="article-image" src={entry.image} alt={entry.imageAlt} />
+      <img loading="lazy" decoding="async" className="article-image" src={entry.image} alt={entry.imageAlt} />
       <div className="article-copy">
         {entry.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       </div>
@@ -34,3 +34,4 @@ export default function JournalArticlePage() {
     </main>
   );
 }
+
