@@ -27,7 +27,7 @@ export default function ProductCard({ product: sourceProduct, index = 0 }) {
           <img
             className="product-image"
             src={product.image}
-            alt={`${product.name} product`}
+            alt={`${product.name} ${category?.shortName ?? "product"}`}
             loading="lazy"
           />
         </Link>

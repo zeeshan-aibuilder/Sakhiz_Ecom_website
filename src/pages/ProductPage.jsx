@@ -68,7 +68,7 @@ export default function ProductPage() {
           {!soldOut && pricing.discountPercent > 0 && (
             <span className="detail-discount">-{pricing.discountPercent}%</span>
           )}
-          <img src={product.image} alt={`${product.name} product`} />
+          <img src={product.image} alt={`${product.name} ${category?.shortName ?? "product"}`} />
         </div>
         <div className="product-detail-copy">
           <p className="eyebrow">{category?.name ?? "Collection"}</p>

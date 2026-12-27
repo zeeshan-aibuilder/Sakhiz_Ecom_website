@@ -31,13 +31,55 @@ import SupportPage from "./pages/SupportPage.jsx";
 import { AppearanceProvider, useAppearance } from "./store/AppearanceContext.jsx";
 import { StoreProvider } from "./store/StoreContext.jsx";
 
+const categorySeoNames = {
+  fragrance: "Perfumes & Fragrances",
+  attar: "Attars",
+  discovery: "Perfume Discovery Sets",
+  gifting: "Gifts",
+  watches: "Watches",
+  eyewear: "Eyewear",
+  wallets: "Wallets",
+  bracelets: "Bracelets",
+  shoes: "Shoes",
+};
+
+function getCategorySeoName(category) {
+  return categorySeoNames[category.id] ?? category.name;
+}
+
+function makeMetaDescription(value) {
+  const text = String(value ?? "").replace(/\s+/g, " ").trim();
+  if (text.length <= 160) return text;
+  const shortened = text.slice(0, 159);
+  const wordBoundary = shortened.lastIndexOf(" ");
+  return `${shortened.slice(0, wordBoundary > 120 ? wordBoundary : 159).trimEnd()}…`;
+}
+
+function updateMetaTag(selector, attribute, key, content) {
+  let tag = document.head.querySelector(selector);
+  if (!tag) {
+    tag = document.createElement("meta");
+    tag.setAttribute(attribute, key);
+    document.head.append(tag);
+  }
+  tag.setAttribute("content", content);
+}
+
 function RouteMetadata() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const { allCategories, allProducts } = useAppearance();
 
   useEffect(() => {
     const segments = pathname.split("/").filter(Boolean);
-    let title = "Considered things, chosen for you.";
+    const category = allCategories.find((item) => item.slug === segments[1]);
+    const product = allProducts.find((item) => item.slug === segments[1]);
+    const journalEntry = journalEntries.find((item) => item.slug === segments[1]);
+    let title = "Perfumes, Attars & Accessories | Sakhiz";
+    let description =
+      "Shop perfumes, attars, watches, wallets and accessories at Sakhiz. Discover curated fragrances, everyday essentials and gift ideas.";
+    let image = "/images/sakhiz.jpeg";
+    let pageType = "website";
+    let shouldIndex = true;
 
     if (segments[0] === "admin") {
       const adminTitles = {
@@ -48,29 +90,89 @@ function RouteMetadata() {
         appearance: "Brand & Theme | Sakhiz Console",
         settings: "Store Settings | Sakhiz Console",
       };
-      document.title = adminTitles[segments[1]] ?? "Dashboard | Sakhiz Console";
-      return;
-    }
-
-    if (segments[0] === "shop") {
-      const category = allCategories.find((item) => item.slug === segments[1]);
-      title = segments[1] ? category?.name ?? "Collection not found" : "The collection";
+      title = adminTitles[segments[1]] ?? "Dashboard | Sakhiz Console";
+      description = "Private Sakhiz store administration.";
+      shouldIndex = false;
+    } else if (segments[0] === "shop") {
+      if (segments[1] && category) {
+        const categoryName = getCategorySeoName(category);
+        title = `${categoryName} | Sakhiz`;
+        description = `Shop ${categoryName.toLowerCase()} at Sakhiz. ${
+          category.shopDescription || category.descriptor || category.name
+        }`;
+        image = category.coverImage || category.image || image;
+      } else if (segments[1]) {
+        title = "Collection not found | Sakhiz";
+        description = "This collection is unavailable. Browse all Sakhiz products instead.";
+        shouldIndex = false;
+      } else {
+        title = "Shop Perfumes, Attars & Accessories | Sakhiz";
+        description =
+          "Browse perfumes, attars, watches, wallets and accessories at Sakhiz. Find a new fragrance, an everyday essential or a thoughtful gift.";
+      }
+      if (new URLSearchParams(search).has("q")) shouldIndex = false;
     } else if (segments[0] === "products") {
-      title = allProducts.find((item) => item.slug === segments[1])?.name ?? "Piece not found";
+      if (product) {
+        const productCategory = allCategories.find((item) => item.id === product.categoryId);
+        const categoryName = productCategory ? getCategorySeoName(productCategory) : "Products";
+        title = `${product.name} | ${categoryName} | Sakhiz`;
+        description = makeMetaDescription(
+          `Shop ${product.name} at Sakhiz. ${
+            product.description || `Explore this item in our ${categoryName.toLowerCase()} collection.`
+          }`,
+        );
+        image = product.image || image;
+      } else {
+        title = "Product not found | Sakhiz";
+        description = "This product is unavailable. Browse the Sakhiz collection to find something else.";
+        shouldIndex = false;
+      }
     } else if (segments[0] === "story" || segments[0] === "about") {
-      title = "Our story";
+      title = "About Sakhiz | Our Story";
+      description =
+        "Learn about Sakhiz and our approach to considered fragrances, accessories and everyday pieces.";
     } else if (segments[0] === "journal") {
-      title = segments[1]
-        ? journalEntries.find((item) => item.slug === segments[1])?.title ?? "Story not found"
-        : "The journal";
+      if (segments[1] && journalEntry) {
+        title = `${journalEntry.title.replace(/[.!?]+$/, "")} | Sakhiz Journal`;
+        description = makeMetaDescription(
+          `${journalEntry.intro} ${journalEntry.paragraphs[0] ?? ""}`,
+        );
+        image = journalEntry.image || image;
+        pageType = "article";
+      } else if (segments[1]) {
+        title = "Journal story not found | Sakhiz";
+        description = "This journal story is unavailable. Explore the Sakhiz journal.";
+        shouldIndex = false;
+      } else {
+        title = "Fragrance & Style Journal | Sakhiz";
+        description =
+          "Read Sakhiz notes on fragrance, materials, personal style and small everyday rituals.";
+      }
     } else if (segments[0] === "support") {
-      title = "Help & support";
+      title = "Contact & Customer Support | Sakhiz";
+      description =
+        "Get help with Sakhiz products, orders, delivery and gifting. Contact our team for customer support.";
     } else if (segments.length > 0) {
-      title = "Page not found";
+      title = "Page not found | Sakhiz";
+      description = "This page could not be found. Browse the Sakhiz collection instead.";
+      shouldIndex = false;
     }
 
-    document.title = `${title} | Sakhiz`;
-  }, [pathname, allCategories, allProducts]);
+    document.title = title;
+    updateMetaTag('meta[name="description"]', "name", "description", makeMetaDescription(description));
+    updateMetaTag('meta[name="robots"]', "name", "robots", shouldIndex ? "index,follow,max-image-preview:large" : "noindex,follow");
+    updateMetaTag('meta[property="og:title"]', "property", "og:title", title);
+    updateMetaTag('meta[property="og:description"]', "property", "og:description", makeMetaDescription(description));
+    updateMetaTag('meta[property="og:type"]', "property", "og:type", pageType);
+    updateMetaTag(
+      'meta[property="og:image"]',
+      "property",
+      "og:image",
+      image.startsWith("data:") ? new URL("/images/sakhiz.jpeg", window.location.origin).href : new URL(image, window.location.origin).href,
+    );
+    updateMetaTag('meta[name="twitter:title"]', "name", "twitter:title", title);
+    updateMetaTag('meta[name="twitter:description"]', "name", "twitter:description", makeMetaDescription(description));
+  }, [pathname, search, allCategories, allProducts]);
 
   return null;
 }
