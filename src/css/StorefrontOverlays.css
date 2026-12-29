@@ -1,0 +1,898 @@
+/* ==========================================================================
+   SAKHIZ ATELIER OVERLAYS — CART DRAWER & CHECKOUT DIALOG
+   100% synced with Style.css tokens, typography, and sharp couture geometry
+   ========================================================================== */
+
+@keyframes sakhizFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sakhizDialogRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sakhizLineSlide {
+  from {
+    opacity: 0;
+    transform: translate3d(10px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1. BACKDROP & CART DRAWER (DESKTOP 450px + MOBILE 100dvh)
+   -------------------------------------------------------------------------- */
+.overlay {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: rgba(18, 14, 15, 0.54);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+  animation: sakhizFadeIn 0.25s ease both;
+}
+
+.cart-drawer {
+  position: fixed;
+  z-index: 95;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(450px, 100vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: -25px 0 70px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translate3d(102%, 0, 0);
+  visibility: hidden;
+  transition:
+    transform 0.44s cubic-bezier(0.22, 0.75, 0.22, 1),
+    visibility 0s linear 0.44s;
+}
+
+.cart-drawer.is-open {
+  transform: translate3d(0, 0, 0);
+  visibility: visible;
+  transition:
+    transform 0.44s cubic-bezier(0.22, 0.75, 0.22, 1),
+    visibility 0s;
+}
+
+.cart-drawer .drawer-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 30px 20px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-drawer .drawer-header .eyebrow {
+  margin: 0 0 8px;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.cart-drawer .drawer-header h2 {
+  margin: 0;
+  font: 400 clamp(28px, 3vw, 34px)/1.06 var(--serif);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.cart-drawer .drawer-header h2 span {
+  font: 400 12px/1 "DM Sans", sans-serif;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.cart-drawer .drawer-header .icon-button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cart-drawer .drawer-header .icon-button:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: rotate(90deg);
+  }
+}
+
+/* Editorial Hairline Product Rows (Matches Sakhiz Style.css) */
+.cart-drawer .cart-lines {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2px 30px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.cart-drawer .cart-lines::-webkit-scrollbar {
+  width: 4px;
+}
+
+.cart-drawer .cart-lines::-webkit-scrollbar-thumb {
+  background: var(--line);
+}
+
+.cart-drawer .cart-line {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 15px;
+  padding: 18px 0;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.cart-drawer.is-open .cart-line {
+  animation: sakhizLineSlide 0.36s cubic-bezier(0.22, 0.75, 0.22, 1) backwards;
+}
+
+.cart-drawer.is-open .cart-line:nth-child(2) { animation-delay: 0.05s; }
+.cart-drawer.is-open .cart-line:nth-child(3) { animation-delay: 0.10s; }
+.cart-drawer.is-open .cart-line:nth-child(4) { animation-delay: 0.15s; }
+
+.cart-drawer .cart-line:last-child {
+  border-bottom: 0;
+}
+
+.cart-drawer .cart-line > img {
+  width: 70px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  display: block;
+}
+
+.cart-drawer .cart-line-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cart-drawer .cart-line-info h3 {
+  margin: 0 0 4px;
+  font: 400 19px/1.2 var(--serif);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.cart-drawer .cart-line-info > span {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+/* Sharp Architectural Quantity Stepper */
+.cart-drawer .quantity-control {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  margin-top: 10px;
+  height: 28px;
+  padding: 0 2px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--surface);
+}
+
+.cart-drawer .quantity-control button {
+  width: 26px;
+  height: 24px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cart-drawer .quantity-control button:hover {
+    background: var(--surface-soft);
+    color: var(--gold);
+  }
+}
+
+.cart-drawer .quantity-control span {
+  min-width: 22px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.cart-drawer .cart-line-end {
+  height: auto;
+  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  text-align: right;
+}
+
+.cart-drawer .cart-line-end > strong {
+  font: 400 16px/1.2 var(--serif);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.cart-drawer .remove-line {
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cart-drawer .remove-line:hover {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+}
+
+/* Atelier Footer Summary */
+.cart-drawer .drawer-summary {
+  flex-shrink: 0;
+  padding: 20px 30px calc(22px + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.cart-drawer .drawer-summary > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cart-drawer .drawer-summary > div span {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cart-drawer .drawer-summary > div strong {
+  font: 400 24px/1.1 var(--serif);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.cart-drawer .drawer-summary > p {
+  margin: 8px 0 18px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Native Sakhiz Couture Primary Button (Espresso Light / Burgundy Dark) */
+.cart-drawer .drawer-summary .button.button-dark.full-button {
+  width: 100%;
+  height: 50px;
+  min-height: 50px;
+  padding: 0 21px;
+  border-radius: 2px;
+  border: 1px solid var(--button-bg);
+  background: var(--button-bg);
+  color: var(--button-ink);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+  transition: filter 0.22s ease, transform 0.22s ease;
+}
+
+.cart-drawer .drawer-summary .button.button-dark.full-button svg {
+  transition: transform 0.22s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cart-drawer .drawer-summary .button.button-dark.full-button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+  }
+
+  .cart-drawer .drawer-summary .button.button-dark.full-button:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+.cart-drawer .continue-shopping {
+  display: block;
+  margin: 14px auto 0;
+  padding: 3px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cart-drawer .continue-shopping:hover {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+}
+
+/* Empty Bag State */
+.cart-drawer .empty-cart {
+  margin: auto;
+  padding: 32px 30px;
+  max-width: 330px;
+  text-align: center;
+}
+
+.cart-drawer .empty-bag-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+}
+
+.cart-drawer .empty-cart h3 {
+  margin: 0 0 10px;
+  font: 400 26px/1.2 var(--serif);
+  color: var(--ink);
+}
+
+.cart-drawer .empty-cart p {
+  margin: 0 0 22px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.cart-drawer .empty-cart .button.button-dark {
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 2px;
+  border: 1px solid var(--button-bg);
+  background: var(--button-bg);
+  color: var(--button-ink);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   2. CHECKOUT MODAL (SCREEN-FIT 100dvh, SAKHIZ ATELIER PALETTE)
+   -------------------------------------------------------------------------- */
+.checkout-layer {
+  position: fixed;
+  z-index: 105;
+  inset: 0;
+  padding: clamp(12px, 2.5vh, 24px);
+  display: grid;
+  place-items: center;
+  background: rgba(18, 14, 15, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+  animation: sakhizFadeIn 0.24s ease both;
+}
+
+.checkout-modal {
+  width: min(560px, 100%);
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: sakhizDialogRise 0.32s cubic-bezier(0.22, 0.75, 0.22, 1) both;
+}
+
+.checkout-heading {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 30px 16px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.checkout-heading .eyebrow {
+  margin: 0 0 7px;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.checkout-heading h2 {
+  margin: 0;
+  font: 400 clamp(28px, 3.6vw, 36px)/1.05 var(--serif);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.checkout-heading h2 em {
+  color: var(--gold) !important;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.checkout-heading .icon-button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .checkout-heading .icon-button:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: rotate(90deg);
+  }
+}
+
+.checkout-modal > .checkout-disclaimer {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 14px 30px 0;
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.checkout-modal > .checkout-disclaimer strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.checkout-form,
+.checkout-receipt-box {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px 30px 24px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.checkout-form::-webkit-scrollbar,
+.checkout-receipt-box::-webkit-scrollbar {
+  width: 4px;
+}
+
+.checkout-form::-webkit-scrollbar-thumb,
+.checkout-receipt-box::-webkit-scrollbar-thumb {
+  background: var(--line);
+}
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checkout-form label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.checkout-form .form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--field-bg);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.4;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.checkout-form textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+.checkout-form input::placeholder,
+.checkout-form textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.65;
+}
+
+.checkout-form input:focus,
+.checkout-form textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(185, 148, 88, 0.16);
+}
+
+/* Order Summary Breakdown */
+.checkout-breakdown {
+  margin-top: 2px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checkout-breakdown > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.checkout-breakdown > div span:last-child {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.checkout-breakdown .checkout-total {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.checkout-breakdown .checkout-total span {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.checkout-breakdown .checkout-total strong {
+  font: 400 22px/1.1 var(--serif);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* Sakhiz Dual Action Buttons (Exact Style.css .button-dark + .button-outline) */
+.checkout-dual-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.checkout-modal .button.full-button {
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background 0.24s ease, color 0.24s ease, border-color 0.24s ease, transform 0.24s ease, filter 0.24s ease;
+}
+
+.checkout-modal .button.button-dark.full-button {
+  background: var(--button-bg) !important;
+  color: var(--button-ink) !important;
+  border: 1px solid var(--button-bg) !important;
+}
+
+.checkout-modal .button.button-outline.full-button {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--gold) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .checkout-modal .button.button-dark.full-button:hover:not(:disabled) {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+  }
+
+  .checkout-modal .button.button-outline.full-button:hover:not(:disabled) {
+    background: var(--button-bg) !important;
+    color: var(--button-ink) !important;
+    border-color: var(--button-bg) !important;
+    transform: translateY(-1px);
+  }
+}
+
+.checkout-modal .button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.checkout-modal .continue-shopping {
+  display: block;
+  margin: 6px auto 0;
+  padding: 3px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .checkout-modal .continue-shopping:hover {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+}
+
+/* Confirmed Receipt View */
+.checkout-receipt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 30px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.checkout-receipt-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  margin-bottom: 14px;
+}
+
+.checkout-receipt-meta > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.checkout-receipt-meta span {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.checkout-receipt-meta strong {
+  font: 400 15px/1.2 var(--serif);
+  color: var(--ink);
+}
+
+.checkout-receipt-box .checkout-disclaimer {
+  margin: 0 0 16px;
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   3. MOBILE RESPONSIVE FIT (<= 680px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 680px) {
+  .cart-drawer {
+    width: 100vw;
+    border-left: 0;
+  }
+
+  .cart-drawer .drawer-header {
+    padding: calc(18px + env(safe-area-inset-top, 0px)) 20px 15px;
+  }
+
+  .cart-drawer .cart-lines {
+    padding: 2px 20px 12px;
+  }
+
+  .cart-drawer .cart-line {
+    grid-template-columns: 62px minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 15px 0;
+  }
+
+  .cart-drawer .cart-line > img {
+    width: 62px;
+    height: 78px;
+  }
+
+  .cart-drawer .cart-line-end {
+    min-height: 78px;
+  }
+
+  .cart-drawer .quantity-control {
+    height: 32px;
+  }
+
+  .cart-drawer .quantity-control button {
+    width: 30px;
+    height: 30px;
+  }
+
+  .cart-drawer .drawer-summary {
+    padding: 16px 20px calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .checkout-layer {
+    padding: 10px;
+    align-items: flex-end;
+  }
+
+  .checkout-modal {
+    max-height: calc(100dvh - 20px);
+    border-radius: 6px;
+  }
+
+  .checkout-heading {
+    padding: 18px 20px 14px;
+  }
+
+  .checkout-modal > .checkout-disclaimer {
+    padding: 12px 20px 0;
+  }
+
+  .checkout-form,
+  .checkout-receipt-box {
+    padding: 12px 20px calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .checkout-form .form-row,
+  .checkout-dual-actions,
+  .checkout-receipt-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-form input,
+  .checkout-form textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .cart-drawer,
+  .cart-drawer .cart-line,
+  .checkout-layer,
+  .checkout-modal {
+    animation: none !important;
+    transition: none !important;
+  }
+}
